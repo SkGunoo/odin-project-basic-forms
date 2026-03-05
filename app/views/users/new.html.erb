@@ -1,35 +1,38 @@
 <h1>list of users</h1>
 <% @users.each do |user| %>
-    <div style="margin: 3px;">
-
-        <span> username: <%= user.username%> </span>
-        <span style="margin-left: 3px;"> email: <%= user.email%> </span>
-    </div>
-
-
+	<div style="margin: 3px;">
+		<span> username: <%= user.username%> </span>
+		<span style="margin-left: 3px;"> email: <%= user.email%> </span>
+	</div>
 <% end%>
-
 <h1> first form</h1>
 <form action="/users" method="post" accept-charset="UTF-8" >
-    <label for="username">username: </label>
-    <input type="text" id="username" name="user[username]">
-    <label for="email">email: </label>
-    <input type="text" id="email" name="user[email]">
-    <label for="password">password: </label>
-    <input type="password" id="password" name="user[password]">
-    <input type="submit" value="submit">
-    
+	<label for="username">username: </label>
+	<input type="text" id="username" name="user[username]">
+	<label for="email">email: </label>
+	<input type="text" id="email" name="user[email]">
+	<label for="password">password: </label>
+	<input type="password" id="password" name="user[password]">
+	<input type="submit" value="submit">
 </form>
+<<%# h1> second form- railsy way- doesnt work</h1> %>
+<%# <%= form_tag("/users", method: "post") do %>
+  <%# <%= label_tag(:username, "Username:") %>
+  <%# <%= text_field_tag(:username) %>
+  <%# <%= label_tag(:email, "Email:") %>
+  <%# <%= text_field_tag(:email) %>
+  <%# <%= label_tag(:password, "password:") %>
+  <%# <%= password_field_tag(:password) %>
+  <%# <%= submit_tag("Submit") %>
+<%# <% end %>
 
-<h1> second form- railsy way- doesnt work</h1>
-<%= form_tag("/users", method: "post") do %>
-  <%= label_tag(:username, "Username:") %>
-  <%= text_field_tag(:username) %>
-  <%= label_tag(:email, "Email:") %>
-  <%= text_field_tag(:email) %>
-  <%= label_tag(:password, "password:") %>
-  <%= password_field_tag(:password) %>
-  <%= submit_tag("Submit") %>
+<h1> third form - with form_with</h1>
+<%= form_with model: @user do |form|  %>
+	<%= form.label :username, "Username: " %>
+	<%= form.text_field :username, placeholder: "your name here"%>
+	<%= form.label :email, "Email : " %>
+	<%= form.text_field :email,  placeholder: "hymp2001@gmail.com" %>
+	<%= form.label :password, "Password : " %>
+	<%= form.text_field :password %>
+	<%= form.submit  %>
 <% end %>
-
-

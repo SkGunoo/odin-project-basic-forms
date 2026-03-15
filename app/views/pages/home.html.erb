@@ -1,1 +1,10 @@
-this is the main page
+<h1> list of users</h1>
+<%= form_with url: "pages/select_user" do |form| %>
+	<%= form.collection_radio_buttons :id , User.order(:id), :id, :username do |user|%>
+		<div>
+			<%= user.radio_button %>
+			<%= user.object.username %> - <%= user.object.email %>
+		</div>
+	<% end%>
+	<%= form.submit "edit selected user" %>
+<%end%>

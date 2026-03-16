@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   root "pages#home"
   post "pages/select_user", to: "pages#select_user"
-  resources :users, only: [ :new, :create, :edit ]
+  resources :users, only: [ :new, :create, :edit, :update ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

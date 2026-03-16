@@ -1,0 +1,10 @@
+<H1>
+	Edit page for user: <%= @user.username %>
+</H1>
+<%= form_with model: @user do |form| %>
+	<%=form.label :username, "Username:"  %>
+	<%=form.text_field :username, placeholder: @user.username %>
+	<%= form.label :email, "email: " %>
+	<%= form.text_field :email, placeholder: @user.email %>
+	<%= form.submit %>
+<% end %>

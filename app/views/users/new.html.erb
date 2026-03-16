@@ -1,3 +1,15 @@
+	<% if @user.errors.any?%>
+	<div>
+		<%= @user.errors.count %> error(s) prevented registoring new user
+	</div>
+	<ul>
+		<% @user.errors.full_messages.each do |message| %>
+			<li>
+				<%= message  %>
+			</li>
+		<% end%>
+	</ul>
+<% end%>
 <h1>list of users</h1>
 <% @users.each do |user| %>
 	<div style="margin: 3px;">
@@ -24,7 +36,7 @@
   <%# <%= label_tag(:password, "password:") %>
   <%# <%= password_field_tag(:password) %>
   <%# <%= submit_tag("Submit") %>
-<%# <% end %>
+<%# <% end %> 
 
 <h1> third form - with form_with</h1>
 <%= form_with model: @user do |form|  %>

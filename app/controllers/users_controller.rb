@@ -11,6 +11,7 @@ class UsersController < ApplicationController
     # create a new user based on the parameters from the form
     # make sure to use strong parameters to filter the params
     @user = User.new(user_params)
+    @users = User.all
 
     if @user.save
       redirect_to new_user_path

@@ -1,8 +1,13 @@
 <h1> list of users</h1>
+<%# sening selected :id value to "pages/select_user "" %>
 <%= form_with url: "pages/select_user" do |form| %>
+	<%# use selection radio buttons as a block to  %>
+	<%# define how each radio button will look %>
 	<%= form.collection_radio_buttons :id , User.order(:id), :id, :username do |user|%>
 		<div>
+			<%#  this is the actual radio button part%>
 			<%= user.radio_button %>
+			<%#  and this is for the label part %>
 			<%= user.object.username %> - <%= user.object.email %>
 		</div>
 	<% end%>

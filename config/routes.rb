@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
+  # set the root page to pages#home
   root "pages#home"
+  # route pages/select_user to pages#select_user
   post "pages/select_user", to: "pages#select_user"
+  # use only attribute the limit the number of actions
   resources :users, only: [ :new, :create, :edit, :update ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
